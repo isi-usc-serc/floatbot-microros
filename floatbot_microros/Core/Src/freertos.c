@@ -62,6 +62,13 @@ const osThreadAttr_t microrosTask_attributes = {
   .stack_size = 3000 * 4,
   .priority = (osPriority_t) osPriorityNormal,
 };
+/* Definitions for imuReadTask */
+osThreadId_t imuReadTaskHandle;
+const osThreadAttr_t imuReadTask_attributes = {
+  .name = "imuReadTask",
+  .stack_size = 512 * 4,
+  .priority = (osPriority_t) osPriorityAboveNormal,
+};
 
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
@@ -77,6 +84,7 @@ void * microros_zero_allocate(size_t number_of_elements, size_t size_of_element,
 /* USER CODE END FunctionPrototypes */
 
 void StartMicrorosTask(void *argument);
+void StartImuReadTask(void *argument);
 
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
 
@@ -109,6 +117,9 @@ void MX_FREERTOS_Init(void) {
   /* Create the thread(s) */
   /* creation of microrosTask */
   microrosTaskHandle = osThreadNew(StartMicrorosTask, NULL, &microrosTask_attributes);
+
+  /* creation of imuReadTask */
+  imuReadTaskHandle = osThreadNew(StartImuReadTask, NULL, &imuReadTask_attributes);
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
@@ -185,6 +196,24 @@ void StartMicrorosTask(void *argument)
     osDelay(10);
   }
   /* USER CODE END StartMicrorosTask */
+}
+
+/* USER CODE BEGIN Header_StartImuReadTask */
+/**
+* @brief Function implementing the imuReadTask thread.
+* @param argument: Not used
+* @retval None
+*/
+/* USER CODE END Header_StartImuReadTask */
+void StartImuReadTask(void *argument)
+{
+  /* USER CODE BEGIN StartImuReadTask */
+  /* Infinite loop */
+  for(;;)
+  {
+    osDelay(1);
+  }
+  /* USER CODE END StartImuReadTask */
 }
 
 /* Private application code --------------------------------------------------*/
