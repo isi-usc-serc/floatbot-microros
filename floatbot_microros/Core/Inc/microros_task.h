@@ -1,6 +1,7 @@
 #ifndef INC_MICROROS_TASK_H_
 #define INC_MICROROS_TASK_H_
 
-void StartMicrorosTask(void *argument);
+void microros_task_init();
+void microros_task_run();
 
 #endif

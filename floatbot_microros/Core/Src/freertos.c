@@ -26,7 +26,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "microros_task.h"
-#include "bno055_task.h"
+#include "imu_task.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -55,10 +55,10 @@ const osThreadAttr_t microrosTask_attributes = {
   .stack_size = 3000 * 4,
   .priority = (osPriority_t) osPriorityNormal,
 };
-/* Definitions for imuReadTask */
-osThreadId_t imuReadTaskHandle;
-const osThreadAttr_t imuReadTask_attributes = {
-  .name = "imuReadTask",
+/* Definitions for imuTask */
+osThreadId_t imuTaskHandle;
+const osThreadAttr_t imuTask_attributes = {
+  .name = "imuTask",
   .stack_size = 512 * 4,
   .priority = (osPriority_t) osPriorityAboveNormal,
 };
@@ -67,6 +67,9 @@ const osThreadAttr_t imuReadTask_attributes = {
 /* USER CODE BEGIN FunctionPrototypes */
 
 /* USER CODE END FunctionPrototypes */
+
+void StartMicrorosTask(void *argument);
+void StartImuTask(void *argument);
 
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
 
@@ -100,8 +103,8 @@ void MX_FREERTOS_Init(void) {
   /* creation of microrosTask */
   microrosTaskHandle = osThreadNew(StartMicrorosTask, NULL, &microrosTask_attributes);
 
-  /* creation of imuReadTask */
-  imuReadTaskHandle = osThreadNew(StartImuReadTask, NULL, &imuReadTask_attributes);
+  /* creation of imuTask */
+  imuTaskHandle = osThreadNew(StartImuTask, NULL, &imuTask_attributes);
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
@@ -111,6 +114,46 @@ void MX_FREERTOS_Init(void) {
   /* add events, ... */
   /* USER CODE END RTOS_EVENTS */
 
+}
+
+/* USER CODE BEGIN Header_StartMicrorosTask */
+/**
+  * @brief  Function implementing the microrosTask thread.
+  * @param  argument: Not used
+  * @retval None
+  */
+/* USER CODE END Header_StartMicrorosTask */
+void StartMicrorosTask(void *argument)
+{
+  /* USER CODE BEGIN StartMicrorosTask */
+  microros_task_init();
+
+  /* Infinite loop */
+  for(;;)
+  {
+    microros_task_run();
+  }
+  /* USER CODE END StartMicrorosTask */
+}
+
+/* USER CODE BEGIN Header_StartImuTask */
+/**
+* @brief Function implementing the imuTask thread.
+* @param argument: Not used
+* @retval None
+*/
+/* USER CODE END Header_StartImuTask */
+void StartImuTask(void *argument)
+{
+  /* USER CODE BEGIN StartImuTask */
+  imu_task_init();
+
+  /* Infinite loop */
+  for(;;)
+  {
+    imu_task_run();
+  }
+  /* USER CODE END StartImuTask */
 }
 
 /* Private application code --------------------------------------------------*/
