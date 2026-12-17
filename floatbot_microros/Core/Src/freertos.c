@@ -131,6 +131,7 @@ void MX_FREERTOS_Init(void) {
 void StartMicrorosTask(void *argument)
 {
   /* USER CODE BEGIN StartMicrorosTask */
+  (void)argument;
   microros_task_init();
 
   /* Infinite loop */
