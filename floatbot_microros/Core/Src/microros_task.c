@@ -16,6 +16,11 @@
 #include "task.h"
 #include "imu_task.h"
 
+// Robot name definition
+# define ROBOT_NAME "floatbot"
+# define ROBOT_NAMESPACE "/" ROBOT_NAME
+# define IMU_FRAME_ID ROBOT_NAME "/imu_link"
+
 // UART port definition
 extern UART_HandleTypeDef huart1;
 
@@ -106,11 +111,16 @@ void microros_task_init()
     node = rcl_get_zero_initialized_node();
     publisher = rcl_get_zero_initialized_publisher();
 
-    CHECK_RCL(rclc_support_init(&support, 0, NULL, &allocator));
+    CHECK_RCL(rclc_support_init(
+        &support, 
+        0, 
+        NULL, 
+        &allocator
+    ));
     CHECK_RCL(rclc_node_init_default(
         &node,
         "stm32_imu",
-        "",
+        ROBOT_NAMESPACE,
         &support
     ));
     CHECK_RCL(rclc_publisher_init_best_effort(
@@ -124,7 +134,7 @@ void microros_task_init()
         PublisherError();
     }
 
-    if (!rosidl_runtime_c__String__assign(&msg.header.frame_id, "imu_link")) {
+    if (!rosidl_runtime_c__String__assign(&msg.header.frame_id, IMU_FRAME_ID)) {
         PublisherError();
     }
 
