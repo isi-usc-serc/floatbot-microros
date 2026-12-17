@@ -127,7 +127,7 @@ void microros_task_init()
         &publisher,
         &node,
         ROSIDL_GET_MSG_TYPE_SUPPORT(sensor_msgs, msg, Imu),
-        "/imu/data"
+        "imu/data"
     ));
 
     if (!sensor_msgs__msg__Imu__init(&msg)) {
