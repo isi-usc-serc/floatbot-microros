@@ -52,7 +52,7 @@
 osThreadId_t microrosTaskHandle;
 const osThreadAttr_t microrosTask_attributes = {
   .name = "microrosTask",
-  .stack_size = 3000 * 4,
+  .stack_size = 4096 * 4,
   .priority = (osPriority_t) osPriorityNormal,
 };
 /* Definitions for imuTask */
