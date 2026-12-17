@@ -96,7 +96,12 @@ void MX_FREERTOS_Init(void) {
   /* USER CODE END RTOS_TIMERS */
 
   /* USER CODE BEGIN RTOS_QUEUES */
-  /* add queues, ... */
+  /* creation of imu queue */
+  imu_queue = xQueueCreate(1, sizeof(ImuData));
+
+  if (imu_queue == NULL) {
+    Error_Handler();
+  }
   /* USER CODE END RTOS_QUEUES */
 
   /* Create the thread(s) */
@@ -146,12 +151,20 @@ void StartMicrorosTask(void *argument)
 void StartImuTask(void *argument)
 {
   /* USER CODE BEGIN StartImuTask */
+  (void)argument;
+
+  // called once when the task starts
   imu_task_init();
+  
+  const TickType_t period = pdMS_TO_TICKS(20); // 50 Hz
+  TickType_t last_wake = xTaskGetTickCount();
 
   /* Infinite loop */
   for(;;)
   {
-    imu_task_run();
+    imu_task_read();
+
+    vTaskDelayUntil(&last_wake, period);
   }
   /* USER CODE END StartImuTask */
 }
