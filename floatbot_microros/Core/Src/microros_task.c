@@ -107,17 +107,17 @@ void microros_task_init()
     publisher = rcl_get_zero_initialized_publisher();
 
     CHECK_RCL(rclc_support_init(&support, 0, NULL, &allocator));
-    CHECK_RCL(rclc_publisher_init_best_effort(
-        &publisher,
-        &node,
-        ROSIDL_GET_MSG_TYPE_SUPPORT(sensor_msgs, msg, Imu),
-        "/imu/data"
-    ));
     CHECK_RCL(rclc_node_init_default(
         &node,
         "stm32_imu",
         "",
         &support
+    ));
+    CHECK_RCL(rclc_publisher_init_best_effort(
+        &publisher,
+        &node,
+        ROSIDL_GET_MSG_TYPE_SUPPORT(sensor_msgs, msg, Imu),
+        "/imu/data"
     ));
 
     if (!sensor_msgs__msg__Imu__init(&msg)) {
